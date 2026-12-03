@@ -111,6 +111,9 @@ jobs:
 
       - run: flutter pub get
 
+      - name: Make app icon
+        run: dart run flutter_launcher_icons
+
       - name: Build release APK (small, per CPU)
         run: flutter build apk --release --split-per-abi --build-number=${{ github.run_number }}
 
