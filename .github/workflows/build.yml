@@ -37,7 +37,7 @@ jobs:
           grep -n 'allowBackup' "$M"
 
       - name: Set app name (shown under the icon)
-        run: sed -i 's/android:label="[^"]*"/android:label="Tapca"/' android/app/src/main/AndroidManifest.xml
+        run: sed -i 's/android:label="[^"]*"/android:label="Tezza Game"/' android/app/src/main/AndroidManifest.xml
 
       - name: Disable release lint (avoids lint crash)
         run: |
