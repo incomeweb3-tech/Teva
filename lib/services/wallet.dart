@@ -1,4 +1,6 @@
+import 'dart:convert';
 import 'dart:math';
+import 'dart:typed_data';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'planes.dart';
@@ -27,6 +29,10 @@ class Wallet extends ChangeNotifier {
   String lastDaily = '';
   List<String> history = [];
 
+  /// Name and photo chosen by the player. Stored on this phone only.
+  String playerName = 'Player';
+  Uint8List? avatar;
+
   /// Random player id. It is created on first launch and is stored on the
   /// phone only, so uninstalling and reinstalling the app gives a new one.
   String uid = '';
@@ -46,6 +52,16 @@ class Wallet extends ChangeNotifier {
     premiumBadge = _p.getBool('premiumBadge') ?? false;
     lastDaily = _p.getString('lastDaily') ?? '';
     history = _p.getStringList('history') ?? [];
+    playerName = _p.getString('playerName') ?? 'Player';
+    final av = _p.getString('avatarB64') ?? '';
+    avatar = null;
+    if (av.isNotEmpty) {
+      try {
+        avatar = base64Decode(av);
+      } catch (_) {
+        avatar = null;
+      }
+    }
 
     uid = _p.getString('uid') ?? '';
     if (uid.isEmpty) {
@@ -79,10 +95,31 @@ class Wallet extends ChangeNotifier {
     _p.setBool('premiumBadge', premiumBadge);
     _p.setString('lastDaily', lastDaily);
     _p.setStringList('history', history);
+    _p.setString('playerName', playerName);
     _p.setInt('unlockedLevel', unlockedLevel);
     _p.setString('levelStars', levelStars.join(','));
     _p.setStringList('ownedPlanes', ownedPlanes.map((e) => '$e').toList());
     _p.setInt('selectedPlane', selectedPlane);
+    notifyListeners();
+  }
+
+  /// Sets the player name (1-16 characters).
+  void setPlayerName(String n) {
+    n = n.trim();
+    if (n.isEmpty) return;
+    if (n.length > 16) n = n.substring(0, 16);
+    playerName = n;
+    _save();
+  }
+
+  /// Sets or removes (null) the profile photo.
+  void setAvatar(Uint8List? bytes) {
+    avatar = bytes;
+    if (bytes == null) {
+      _p.remove('avatarB64');
+    } else {
+      _p.setString('avatarB64', base64Encode(bytes));
+    }
     notifyListeners();
   }
 
