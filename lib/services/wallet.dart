@@ -31,7 +31,7 @@ class Wallet extends ChangeNotifier {
   List<String> history = [];
 
   /// Name and photo chosen by the player. Stored on this phone only.
-  String playerName = 'Player';
+  String playerName = 'Tezz';
   Uint8List? avatar;
 
   /// Random player id. It is created on first launch and is stored on the
@@ -55,7 +55,8 @@ class Wallet extends ChangeNotifier {
     premiumBadge = _p.getBool('premiumBadge') ?? false;
     lastDaily = _p.getString('lastDaily') ?? '';
     history = _p.getStringList('history') ?? [];
-    playerName = _p.getString('playerName') ?? 'Player';
+    playerName = _p.getString('playerName') ?? 'Tezz';
+    if (playerName == 'Player') playerName = 'Tezz'; // old default name
     final av = _p.getString('avatarB64') ?? '';
     avatar = null;
     if (av.isNotEmpty) {
