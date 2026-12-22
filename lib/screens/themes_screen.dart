@@ -15,9 +15,8 @@ class ThemesScreen extends StatelessWidget {
         final t = ThemeController.instance;
         final w = Wallet.instance;
         final c = Theme.of(context).colorScheme;
-        final trackColor = t.dark
-            ? const Color(0xFF2A2F3A)
-            : Color.alphaBlend(c.primary.withOpacity(0.10), Colors.white);
+        final trackColor =
+            t.dark ? const Color(0xFF2A2F3A) : const Color(0xFFF5F5F5);
 
         Widget modeButton(String label, IconData icon, bool selected,
             VoidCallback onTap) {
@@ -316,7 +315,7 @@ class ThemesScreen extends StatelessWidget {
     if (selected) {
       action = FilledButton.tonal(
         onPressed: null,
-        child: const Text('Selected'),
+        child: const Text('Selected', maxLines: 1, softWrap: false),
       );
     } else if (owned) {
       action = OutlinedButton(
