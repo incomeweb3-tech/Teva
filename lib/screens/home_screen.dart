@@ -20,7 +20,7 @@ class HomeScreen extends StatelessWidget {
             children: [
               PlaneIcon(color: plane.color, size: 96),
               const SizedBox(height: 8),
-              const Text('Sky Combat',
+              const Text('Tezza Game',
                   style: TextStyle(fontSize: 40, fontWeight: FontWeight.w900)),
               const SizedBox(height: 8),
               const Text('Shoot down enemy planes \u2022 20 levels'),
