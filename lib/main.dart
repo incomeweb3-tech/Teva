@@ -26,14 +26,37 @@ class TevaApp extends StatelessWidget {
       builder: (context, _) {
         final t = ThemeController.instance;
         return MaterialApp(
-          title: 'Teva',
+          title: 'Tezza Game',
           debugShowCheckedModeBanner: false,
           theme: ThemeData(
             useMaterial3: true,
-            brightness: t.dark ? Brightness.dark : Brightness.light,
-            colorSchemeSeed: t.seed,
+            colorScheme: () {
+              final cs = ColorScheme.fromSeed(
+                seedColor: t.seed,
+                brightness: t.dark ? Brightness.dark : Brightness.light,
+              );
+              // Pure white surfaces in light mode (no grey tint)
+              return t.dark
+                  ? cs
+                  : cs.copyWith(
+                      surface: Colors.white,
+                      surfaceTint: Colors.transparent,
+                    );
+            }(),
             scaffoldBackgroundColor:
-                t.dark ? const Color(0xFF12151C) : const Color(0xFFF5F5F5),
+                t.dark ? const Color(0xFF12151C) : Colors.white,
+            appBarTheme: const AppBarTheme(
+              backgroundColor: Colors.transparent,
+              surfaceTintColor: Colors.transparent,
+              scrolledUnderElevation: 0,
+            ),
+            navigationBarTheme: NavigationBarThemeData(
+              backgroundColor:
+                  t.dark ? const Color(0xFF1A1E27) : Colors.white,
+              surfaceTintColor: Colors.transparent,
+              elevation: 3,
+              shadowColor: Colors.black26,
+            ),
           ),
           home: const Shell(),
         );
