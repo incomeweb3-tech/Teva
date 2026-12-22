@@ -30,26 +30,10 @@ class TevaApp extends StatelessWidget {
           debugShowCheckedModeBanner: false,
           theme: ThemeData(
             useMaterial3: true,
-            colorScheme: () {
-              final cs = ColorScheme.fromSeed(
-                seedColor: t.seed,
-                brightness: t.dark ? Brightness.dark : Brightness.light,
-              );
-              // Pure white surfaces in light mode (no grey tint)
-              return t.dark
-                  ? cs
-                  : cs.copyWith(
-                      surface: Colors.white,
-                      surfaceTint: Colors.transparent,
-                    );
-            }(),
+            brightness: t.dark ? Brightness.dark : Brightness.light,
+            colorSchemeSeed: t.seed,
             scaffoldBackgroundColor:
-                t.dark ? const Color(0xFF12151C) : Colors.white,
-            appBarTheme: const AppBarTheme(
-              backgroundColor: Colors.transparent,
-              surfaceTintColor: Colors.transparent,
-              scrolledUnderElevation: 0,
-            ),
+                t.dark ? const Color(0xFF12151C) : const Color(0xFFF5F5F5),
             navigationBarTheme: NavigationBarThemeData(
               backgroundColor:
                   t.dark ? const Color(0xFF1A1E27) : Colors.white,
@@ -84,7 +68,9 @@ class _ShellState extends State<Shell> {
       StoreScreen(),
       ProfileScreen(),
     ];
+    final dark = ThemeController.instance.dark;
     return Scaffold(
+      backgroundColor: (_i == 2 && !dark) ? Colors.white : null,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         title: Text(titles[_i],
