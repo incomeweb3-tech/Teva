@@ -4,6 +4,7 @@ import 'package:flutter/scheduler.dart';
 import '../services/wallet.dart';
 import '../services/theme_controller.dart';
 import '../services/planes.dart';
+import '../services/maps.dart';
 
 /// Sky Combat: 2D air shooter with 20 levels.
 /// Drag to fly (auto-fire), hold FIRE for rapid fire, missiles and shield.
@@ -869,32 +870,13 @@ class _CombatPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final rect = Offset.zero & size;
-    canvas.drawRect(
-      rect,
-      Paint()
-        ..shader = const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFF2D7FE0), Color(0xFF8CC8FF), Color(0xFFD9F0FF)],
-        ).createShader(rect),
-    );
-
     final s = size.width / kW;
     canvas.save();
     canvas.scale(s);
 
-    // clouds
-    final cp = Paint()..color = Colors.white.withOpacity(0.55);
-    for (final c in g.clouds) {
-      final y = (c.y + g.t * c.speed) % (g.worldH + 200) - 100;
-      final x = c.x;
-      final k = c.scale;
-      canvas.drawCircle(Offset(x, y), 22 * k, cp);
-      canvas.drawCircle(Offset(x + 26 * k, y + 6 * k), 18 * k, cp);
-      canvas.drawCircle(Offset(x - 24 * k, y + 8 * k), 16 * k, cp);
-      canvas.drawCircle(Offset(x + 8 * k, y + 12 * k), 20 * k, cp);
-    }
+    // background map chosen in the Theme screen
+    paintMapBackground(
+        canvas, mapById(Wallet.instance.selectedMap), kW, g.worldH, g.t);
 
     // pickups
     for (final p in g.picks) {
