@@ -55,6 +55,4 @@ class ThemeController extends ChangeNotifier {
 Color cardColor(BuildContext context) =>
     Theme.of(context).brightness == Brightness.dark
         ? const Color(0xFF1F2430)
-        : Color.alphaBlend(
-            Theme.of(context).colorScheme.primary.withOpacity(0.06),
-            Colors.white);
+        : Colors.white;
