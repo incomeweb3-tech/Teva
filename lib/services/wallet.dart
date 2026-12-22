@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'planes.dart';
+import 'maps.dart';
 
 /// Number of levels in the game.
 const int kLevelCount = 20;
@@ -40,6 +41,8 @@ class Wallet extends ChangeNotifier {
   List<int> levelStars = List.filled(kLevelCount + 1, 0); // index 1..20
   Set<int> ownedPlanes = {0};
   int selectedPlane = 0;
+  Set<int> ownedMaps = {0};
+  int selectedMap = 0;
 
   Future<void> load() async {
     _p = await SharedPreferences.getInstance();
@@ -83,6 +86,12 @@ class Wallet extends ChangeNotifier {
     ownedPlanes.add(0);
     selectedPlane = _p.getInt('selectedPlane') ?? 0;
     if (!ownedPlanes.contains(selectedPlane)) selectedPlane = 0;
+    final om = _p.getStringList('ownedMaps');
+    ownedMaps =
+        om == null ? {0} : om.map((e) => int.tryParse(e) ?? 0).toSet();
+    ownedMaps.add(0);
+    selectedMap = _p.getInt('selectedMap') ?? 0;
+    if (!ownedMaps.contains(selectedMap)) selectedMap = 0;
   }
 
   void _save() {
@@ -100,6 +109,8 @@ class Wallet extends ChangeNotifier {
     _p.setString('levelStars', levelStars.join(','));
     _p.setStringList('ownedPlanes', ownedPlanes.map((e) => '$e').toList());
     _p.setInt('selectedPlane', selectedPlane);
+    _p.setStringList('ownedMaps', ownedMaps.map((e) => '$e').toList());
+    _p.setInt('selectedMap', selectedMap);
     notifyListeners();
   }
 
@@ -183,6 +194,23 @@ class Wallet extends ChangeNotifier {
   void selectPlane(int id) {
     if (!ownedPlanes.contains(id)) return;
     selectedPlane = id;
+    _save();
+  }
+
+  /// Buys a map with diamonds and selects it. Returns false if it fails.
+  bool buyMap(int id) {
+    if (id < 0 || id >= kMaps.length) return false;
+    if (ownedMaps.contains(id)) return false;
+    if (!spend(kMaps[id].price)) return false;
+    ownedMaps.add(id);
+    selectedMap = id;
+    _save();
+    return true;
+  }
+
+  void selectMap(int id) {
+    if (!ownedMaps.contains(id)) return;
+    selectedMap = id;
     _save();
   }
 
