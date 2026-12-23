@@ -21,6 +21,8 @@ const Map<String, int> kDiamondPackages = {
   'diamond_510': 510,
   'diamond_1000': 1000,
   'diamond_1010': 1010,
+  'diamond_1500': 1500,
+  'diamond_2000': 2000,
   'diamond_5000': 5000,
   'diamond_10000': 10000,
 };
