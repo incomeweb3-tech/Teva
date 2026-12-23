@@ -26,6 +26,15 @@ jobs:
       - name: Create Android platform files
         run: flutter create . --platforms=android --org com.incomeweb3 --project-name teva
 
+      - name: Support older Android phones (min SDK 21)
+        run: |
+          for F in android/app/build.gradle.kts android/app/build.gradle; do
+            if [ -f "$F" ]; then
+              sed -i -E 's/minSdk(Version)?( =|) *flutter\.minSdkVersion/minSdk\1\2 21/' "$F"
+              grep -n "minSdk" "$F"
+            fi
+          done
+
       - name: Turn off Android cloud backup (reinstall = fresh UID)
         run: |
           M=android/app/src/main/AndroidManifest.xml
